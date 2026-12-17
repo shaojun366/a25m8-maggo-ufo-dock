@@ -1,0 +1,119 @@
+A25M8_V6.1_05_Watch.3mf 1 independent objects, loaded and compared to original STL. Bounds [138.64 136.14   0.  ] [186.36 183.86  10.37]
+A25M8_V6.1_13_All.3mf 13 independent objects, loaded and compared to original STL. Bounds [27.02  7.5   0.  ] [317.86 306.51  45.8 ]
+A25M8_V6.1_11_Phone.3mf 11 independent objects, loaded and compared to original STL. Bounds [27.02  7.5   0.  ] [317.86 306.51  45.8 ]
+A25M8_V6.1_12_Earbuds.3mf 12 independent objects, loaded and compared to original STL. Bounds [27.02  7.5   0.  ] [317.86 306.51  19.  ]
+A25M8_V6.1_08_Spares.3mf 8 independent objects, loaded and compared to original STL. Bounds [29.02 70.    0.  ] [315.98 282.51  19.  ]
+STL parts, faces 13 383330
+unique edges 1149990 orientation errors 0 peak incidence 1
+01_Deck 165976 triangles
+02_Foot_L 2384 triangles
+03_Foot_R 2384 triangles
+04_Phone_Lift 5420 triangles
+05_Ring_Watch 8258 triangles
+06_Ring_USB 8388 triangles
+07_Ring_Phone 8920 triangles
+08_Screw_Foot_L_M 44576 triangles
+09_Screw_Foot_R_M 44576 triangles
+10_Screw_Lift_L_M 44576 triangles
+11_Screw_Lift_R_M 44576 triangles
+12_Earbud_L 1648 triangles
+13_Earbud_R 1648 triangles
+projected triangles checked 3 2 OK
+projected triangles checked 6 2 OK
+projected triangles checked 6 3 OK
+projected triangles checked 7 3 OK
+13 parts 78 pairs. XY margin >= 5 mm.
+8 parts 28 pairs. XY margin >= 5 mm.
+00_Fit 6 OK 115.5 116.4 230.6 203.6
+00A_Phone_Test 2 OK 93.5 121.0 252.6 199.0
+00B_USB_Watch_Test 4 OK 93.5 82.0 250.6 231.0
+01_Deck 1 OK 59.0 121.0 291.0 199.0
+02_Feet_Lift 3 OK 36.0 41.5 314.0 294.6
+03_Rear_M 4 OK 123.8 150.8 226.2 169.2
+03_Rear_S 4 OK 123.8 150.8 226.2 169.2
+03_Rear_L 4 OK 123.8 150.8 226.2 169.2
+04_Rings 3 OK 76.1 126.7 287.6 193.3
+08_Optional_Earbuds 2 OK 118.0 148.0 232.0 172.0
+V6.1_Phone_11.step 11 valid solids, includes V6.1 Watch cap
+V6.1_Earbuds_12.step 12 valid solids, includes V6.1 Watch cap
+entry z=5.10 OK 0 []
+entry z=3.00 OK 0 []
+entry z=1.45 OK 0 []
+entry z=0.30 OK 0 []
+entry z=0.00 OK 0 []
+V6 Watch fixture 0 deg OK 0 []
+band 0 deg OK 0 []
+V6 full deck 0 deg OK 0 []
+reference Watch puck 0 deg OK 0 []
+V6 Watch fixture 1 deg OK 0 []
+band 1 deg OK 0 []
+V6 Watch fixture 2 deg OK 0 []
+band 2 deg OK 0 []
+V6 Watch fixture 3 deg OK 0 []
+band 3 deg OK 0 []
+V6 Watch fixture 4 deg OK 0 []
+band 4 deg OK 0 []
+V6 Watch fixture 5 deg OK 0 []
+band 5 deg OK 0 []
+V6 Watch fixture 6 deg OK 0 []
+band 6 deg OK 0 []
+V6 Watch fixture 7 deg OK 0 []
+band 7 deg OK 0 []
+V6 Watch fixture 8 deg OK 0 []
+band 8 deg OK 0 []
+V6 Watch fixture 9 deg OK 0 []
+band 9 deg OK 0 []
+V6 Watch fixture 10 deg OK 0 []
+band 10 deg OK 0 []
+V6 full deck 10 deg OK 0 []
+reference Watch puck 10 deg OK 0 []
+V6 Watch fixture 11 deg OK 0 []
+band 11 deg OK 0 []
+V6 Watch fixture 12 deg OK 0 []
+band 12 deg OK 0 []
+V6 Watch fixture 13 deg OK 0 []
+band 13 deg OK 0 []
+V6 Watch fixture 14 deg OK 0 []
+band 14 deg OK 0 []
+V6 Watch fixture 15 deg OK 0 []
+band 15 deg OK 0 []
+V6 Watch fixture 16 deg OK 0 []
+band 16 deg OK 0 []
+V6 Watch fixture 17 deg OK 0 []
+band 17 deg OK 0 []
+V6 Watch fixture 18 deg OK 0 []
+band 18 deg OK 0 []
+V6 Watch fixture 19 deg OK 0 []
+band 19 deg OK 0 []
+V6 Watch fixture 20 deg OK 0 []
+band 20 deg OK 0 []
+V6 full deck 20 deg OK 0 []
+reference Watch puck 20 deg OK 0 []
+axial puck near limit OK 0 []
+axial puck contact expected COLLISION 0.13875 [(0.0, -0.0, 16.8)]
+axial track near limit OK 0 []
+axial track contact expected COLLISION 0.00463 [(9.4, 20.15, 9.4), (-21.02, 7.24, 9.4), (-6.13, -21.37, 9.4)]
+Retained at 0 deg, 1.2mm pull, interfering volume by lug (mm^3) [6.0374, 6.0374, 6.0374]
+Retained at 5 deg, 1.2mm pull, interfering volume by lug (mm^3) [6.0374, 6.0374, 6.0374]
+Retained at 10 deg, 1.2mm pull, interfering volume by lug (mm^3) [4.4878, 4.4878, 4.4878]
+clockwise stop contact expected COLLISION 6.5297 [(11.04, 18.19, 8.86), (-19.25, 9.08, 8.86), (-8.06, -19.7, 8.86)]
+PASS | 05 twist-on cap, V6.1. Simulation only.
+
+
+V6 vs V6.1 | Individual STL, byte comparison
+01_Deck.stl  identical
+02_Foot_L.stl  identical
+03_Foot_R.stl  identical
+04_Phone_Lift.stl  identical
+05_Ring_Watch.stl  updated
+06_Ring_USB.stl  identical
+07_Ring_Phone.stl  identical
+08_Screw_Foot_L_M.stl  identical
+09_Screw_Foot_R_M.stl  identical
+10_Screw_Lift_L_M.stl  identical
+11_Screw_Lift_R_M.stl  identical
+12_Earbud_L.stl  identical
+13_Earbud_R.stl  identical
+
+PASS | Rebuilt the new watch STL from source, identical to the manufacturing mesh.
+PASS | Same V6.1 watch mesh in all six 3MF plates that contain the watch cap.

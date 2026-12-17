@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.DS_Store
+source/out/
+source/assets/
+source/parts/
+source/builds/
+source/checks/
+source/render/
+source/*.png
+source/*.pdf
