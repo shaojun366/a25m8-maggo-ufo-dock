@@ -9,7 +9,7 @@ pc=81.5;wc=-86.2
 legx=50; lag=29.0
 cx=41;cy=23.75
 sx=21.5;sy=-30.5
-R=9.3; hd=2.8; grip=5.6; datum=13.7
+R=13.2; hd=6.4; grip=5.6; datum=13.7
 C=.26
 U=99.; Y0=75.
 theta=64

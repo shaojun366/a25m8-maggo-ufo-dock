@@ -1,37 +1,39 @@
-# 重建模型
+# 从源码重建 V6.2
 
-在本目录中使用 Python 3.12。先用虚拟环境安装 requirements.txt 中的依赖。只需要手表盖时运行以下命令。
-
-```sh
-python3 watch.py
-```
-
-生成的 parts/04_Watch.stl 已按打印方向贴床，assets/04_Watch.step 使用设计坐标，out/A25M8_V6.1_05_Watch.3mf 是补打盘。源码沿用建模阶段的分组名称，04_Watch 即套件的 05_Ring_Watch，04_USB 和 04_Phone 分别对应 06 和 07。全部名称与打印盘位置见 lay.py。
-
-如需重建整套模型和验证配合，依次运行以下命令。
+在本目录中用 Python 3.12 和虚拟环境安装 `requirements.txt` 中的依赖。需要生成整套模型时按以下顺序执行。所有输入几何均由脚本生成，无需从另一版套件复制零件。
 
 ```sh
+python3 -m pip install -r requirements.txt
 python3 src/components.py
 python3 src/locks.py
 python3 src/deck.py
 python3 src/assembly.py
+python3 src/brace.py
+python3 src/verify_fit.py
 python3 src/verify_watch.py
-python3 src/plates.py
+python3 verify_mesh.py
 python3 build.py
+python3 extras.py
 python3 plate.py
 python3 separation.py
 ```
 
-- src/core.py 定义尺寸、坐标系和放置方法。设计坐标 X 向右、Y 向面板上方、Z 向使用者，单位为毫米。装配时绕 X 轴转 64° 再平移到 (0, 75, 99)。
-- src/locks.py 中 WATCH_FIT 依次控制卡脚径向增量、钩肩升高量和压边下降量。三个参数全为零可恢复 V6 标准手表盖。改尺寸后须同步调整验证脚本中的轴向边界。slot 函数定义原版面板卡槽。
-- src/verify_watch.py 检查 V6.1 的几何配合。末尾 contact expected 是超出行程的预期挡止测试，出现 PASS 表示所有断言通过。此测试不计算摩擦力、打印变形或材料强度。
-- 各零件 STEP 和 STL 输出到 assets、parts，分组盘输出到 builds，套件排盘及装配 STEP 输出到 out。不同版本的几何内核和网格划分可能生成不同的文件字节。
+- `src/core.py` 定义装配坐标。X 向右、Y 向面板上方、Z 向使用者，单位毫米。转换到桌面坐标时绕 X 轴转 64°，再平移到 (0, 75, 99)。
+- `src/components.py` 的 `fits` 元组依次为支腿下钩总间隙、上下总间隙。`deltas` 控制螺纹半径增量，原板设计半径余量为 0.26 mm。`positions` 为中盘中心到托面的各档距离。支腿宽度与横撑槽口、齿高与槽深需要配套调整。
+- `src/locks.py` 的 `WATCH_FIT` 保留 V6.1 左侧手表旋盖，三个参数分别控制卡脚径向增量、钩肩升高量和压边下降量。仅补打这件可单独运行 `python3 watch.py`。
+- `src/verify_fit.py` 检查支腿的抽样插入位置、锁紧后的限位、八档齿片、USB 插头参考体和两种装配。螺纹按螺旋相位与牙型采样，外侧用旋转包络检查。另用 `verify_mesh.py` 对照实际导出的螺杆和面板孔网格。`src/verify_watch.py` 中带有 contact expected 的相交表示超行程后挡肩接触。验证脚本按原版参数编写，改尺寸须核对对应断言。
+- `src/brace.py` 生成横撑并验证穿入、落座和走线。横撑单独提供，未并入两种装配 STEP。它的 STEP 已在整机坐标，STL 已翻转平放。
+- 设计坐标单件 STEP 在 `assets`，贴床 STL 在 `parts`，装配 STEP、3MF、01–15 号 STL 与整盘 STL 在 `out`。完整编号映射见 `lay.py` 的 `files` 和 `names`。例外是 16 号横撑，来自 `assets/12_Brace.step` 和 `parts/12_Brace.stl`。额外的 04R 试验环盖不用于正式排盘。
+- `build.py` 和 `extras.py` 会回读 3MF 并核对网格、件数、方向和变换。`plate.py` 验证 STL 连通性与有向边。`separation.py` 检查 15 件整盘的平面间距。不同内核版本和网格划分可能生成不同字节。所有几何检查都无法替代实物试配。
 
-重绘配图为可选步骤。使用 Blender 4.3、Noto Sans CJK 和 pyftsubset，系统字体路径见 draw.py 与 src/layout.py。先完成以上重建步骤，再依次执行下列命令。
+## 重绘图文指南
+
+生成以上文件后，在装有 Blender 4.3、Noto Sans CJK 和 pyftsubset 的系统执行下列命令。字体路径见 `draw.py` 与 `src/layout.py`。图像位于 `render`，带编号的整盘图在 `out`，中文 PDF 在本目录。
 
 ```sh
 python3 draw.py
 python3 src/scene.py
 blender -b -t 2 -P src/show.py
+blender -b -t 2 -P src/brace_view.py
 python3 src/layout.py
 ```

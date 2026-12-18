@@ -43,5 +43,4 @@ def run(I,P):
     count,best=detailed(proj(files[i],P[ii]),proj(files[j],P[jj]),5.)
     print('projected triangles checked',i+1,j+1,'OK',flush=True)
  print(len(I),'parts',len(I)*(len(I)-1)//2,'pairs. XY margin >= 5 mm.',flush=True)
-run(list(range(13)),coords)
-run([1,2]+list(range(7,13)),[(97,200),(248,200)]+[(43+26*i,82) for i in range(4)]+[(199,82),(264,82)])
+run(list(range(15)),coords)

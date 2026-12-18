@@ -1,41 +1,113 @@
-A25M8_V6.1_05_Watch.3mf 1 independent objects, loaded and compared to original STL. Bounds [138.64 136.14   0.  ] [186.36 183.86  10.37]
-A25M8_V6.1_13_All.3mf 13 independent objects, loaded and compared to original STL. Bounds [27.02  7.5   0.  ] [317.86 306.51  45.8 ]
-A25M8_V6.1_11_Phone.3mf 11 independent objects, loaded and compared to original STL. Bounds [27.02  7.5   0.  ] [317.86 306.51  45.8 ]
-A25M8_V6.1_12_Earbuds.3mf 12 independent objects, loaded and compared to original STL. Bounds [27.02  7.5   0.  ] [317.86 306.51  19.  ]
-A25M8_V6.1_08_Spares.3mf 8 independent objects, loaded and compared to original STL. Bounds [29.02 70.    0.  ] [315.98 282.51  19.  ]
-STL parts, faces 13 383330
-unique edges 1149990 orientation errors 0 peak incidence 1
-01_Deck 165976 triangles
-02_Foot_L 2384 triangles
-03_Foot_R 2384 triangles
-04_Phone_Lift 5420 triangles
-05_Ring_Watch 8258 triangles
-06_Ring_USB 8388 triangles
-07_Ring_Phone 8920 triangles
-08_Screw_Foot_L_M 44576 triangles
-09_Screw_Foot_R_M 44576 triangles
-10_Screw_Lift_L_M 44576 triangles
-11_Screw_Lift_R_M 44576 triangles
-12_Earbud_L 1648 triangles
-13_Earbud_R 1648 triangles
-projected triangles checked 3 2 OK
-projected triangles checked 6 2 OK
-projected triangles checked 6 3 OK
-projected triangles checked 7 3 OK
-13 parts 78 pairs. XY margin >= 5 mm.
-8 parts 28 pairs. XY margin >= 5 mm.
-00_Fit 6 OK 115.5 116.4 230.6 203.6
-00A_Phone_Test 2 OK 93.5 121.0 252.6 199.0
-00B_USB_Watch_Test 4 OK 93.5 82.0 250.6 231.0
-01_Deck 1 OK 59.0 121.0 291.0 199.0
-02_Feet_Lift 3 OK 36.0 41.5 314.0 294.6
-03_Rear_M 4 OK 123.8 150.8 226.2 169.2
-03_Rear_S 4 OK 123.8 150.8 226.2 169.2
-03_Rear_L 4 OK 123.8 150.8 226.2 169.2
-04_Rings 3 OK 76.1 126.7 287.6 193.3
-08_Optional_Earbuds 2 OK 118.0 148.0 232.0 172.0
-V6.1_Phone_11.step 11 valid solids, includes V6.1 Watch cap
-V6.1_Earbuds_12.step 12 valid solids, includes V6.1 Watch cap
+A25M8 V6.2 | Nominal dimensions in mm. Digital validation, no physical load or print tests.
+The V6.1 cap check deliberately goes past the stops. "contact expected COLLISION" denotes engagement.
+Thread validation uses the helical profile, mesh vertices and rotation envelopes.
+The clearance samples do not model print error, fingertip access, creep, heat or friction.
+
+Parts rebuilt from clean source
+06_TestRail True 1 20887.35
+02_Foot True 1 77935.89
+05_Rear_M True 1 4634.61
+11_Pawl True 1 701.57
+03_Lift True 1 24383.24
+08_Buds True 1 8421.06
+10_TestSlot True 1 3850.38
+09_TestHook_M True 1 12498.64
+09_TestHook_R True 1 12470.97
+02_Foot_R True 1 77908.21
+05_Rear_R True 1 4601.18
+09_TestHook_T True 1 12519.9
+02_Foot_T True 1 77957.15
+05_Rear_T True 1 4648.02
+
+Assembly STEP round-trip
+V6.2_Phone_13.step 13 valid solids, volumes match
+V6.2_Earbuds_12.step 12 valid solids, volumes match
+
+Slider, screws, feet and assembly
+Nominal CAD checks | mm | V6.2
+T thread radius clearance 0.16 mm | axial depth 10.2 mm
+T thread radius clearance 0.16 mm | axial depth 7.8 mm
+T thread radius clearance 0.16 mm | axial depth 10.2 mm
+T thread radius clearance 0.16 mm | axial depth 7.8 mm
+T thread radius clearance 0.16 mm | axial depth 10.2 mm
+T thread radius clearance 0.16 mm | axial depth 10.2 mm
+T thread radius clearance 0.16 mm | axial depth 10.2 mm
+T thread radius clearance 0.16 mm | axial depth 10.2 mm
+PASS hook after limit M stop contact mm3 2.4907
+PASS vertical limit M stop contact mm3 7.0948
+M screw volume 4634.609 height 22.2
+M thread radius clearance 0.19 mm | axial depth 10.2 mm
+M thread radius clearance 0.19 mm | axial depth 7.8 mm
+PASS hook after limit T stop contact mm3 2.4907
+PASS vertical limit T stop contact mm3 7.0948
+T screw volume 4648.02 height 22.2
+T thread radius clearance 0.16 mm | axial depth 10.2 mm
+T thread radius clearance 0.16 mm | axial depth 7.8 mm
+PASS hook after limit R stop contact mm3 2.4907
+PASS vertical limit R stop contact mm3 7.0948
+R screw volume 4601.182 height 22.2
+R thread radius clearance 0.26 mm | axial depth 10.2 mm
+R thread radius clearance 0.26 mm | axial depth 7.8 mm
+Leg and screw checks complete 0 failures
+PASS rack load stop L55 stop contact mm3 3.1935
+PASS rack reverse stop L55 stop contact mm3 3.1935
+PASS rack load stop R55 stop contact mm3 3.1935
+PASS rack reverse stop R55 stop contact mm3 3.1935
+Position 55 desk clearance 42.26 mm 0 failures
+PASS rack load stop L60 stop contact mm3 3.1935
+PASS rack reverse stop L60 stop contact mm3 3.1935
+PASS rack load stop R60 stop contact mm3 3.1935
+PASS rack reverse stop R60 stop contact mm3 3.1935
+Position 60 desk clearance 37.76 mm 0 failures
+PASS rack load stop L65 stop contact mm3 3.1935
+PASS rack reverse stop L65 stop contact mm3 3.1935
+PASS rack load stop R65 stop contact mm3 3.1935
+PASS rack reverse stop R65 stop contact mm3 3.1935
+Position 65 desk clearance 33.27 mm 0 failures
+PASS rack load stop L70 stop contact mm3 3.1935
+PASS rack reverse stop L70 stop contact mm3 3.1668
+PASS rack load stop R70 stop contact mm3 3.1935
+PASS rack reverse stop R70 stop contact mm3 3.1668
+Position 70 desk clearance 28.78 mm 0 failures
+PASS rack load stop L75 stop contact mm3 3.1935
+PASS rack reverse stop L75 stop contact mm3 3.1668
+PASS rack load stop R75 stop contact mm3 3.1935
+PASS rack reverse stop R75 stop contact mm3 3.1668
+Position 75 desk clearance 24.28 mm 0 failures
+PASS rack load stop L80 stop contact mm3 3.1935
+PASS rack reverse stop L80 stop contact mm3 3.1935
+PASS rack load stop R80 stop contact mm3 3.1935
+PASS rack reverse stop R80 stop contact mm3 3.1935
+Position 80 desk clearance 19.79 mm 0 failures
+PASS rack load stop L85 stop contact mm3 3.1935
+PASS rack reverse stop L85 stop contact mm3 3.1935
+PASS rack load stop R85 stop contact mm3 3.1935
+PASS rack reverse stop R85 stop contact mm3 3.1935
+Position 85 desk clearance 15.29 mm 0 failures
+PASS rack load stop L90 stop contact mm3 3.1935
+PASS rack reverse stop L90 stop contact mm3 3.1935
+PASS rack load stop R90 stop contact mm3 3.1935
+PASS rack reverse stop R90 stop contact mm3 3.1935
+Position 90 desk clearance 10.8 mm 0 failures
+phone 80 13 parts 20 pairs tested after bounding-box filter 0 failures
+earbuds 12 parts 18 pairs tested after bounding-box filter 0 failures
+PASS. Simulation only. No allowance for warpage, friction, creep or actual loads.
+
+Printed mesh vertices
+R | 17860 thread vertices vs nominal hole, radial gap 0.2599 to 0.2600 mm
+M | 17878 thread vertices vs nominal hole, radial gap 0.1899 to 0.1900 mm
+T | 17903 thread vertices vs nominal hole, radial gap 0.1599 to 0.1600 mm
+Hole at (-50, 29) | 15877 flank vertices, max profile deviation 0.00015 mm
+Hole at (50, 29) | 15877 flank vertices, max profile deviation 0.00015 mm
+Hole at (-21.5, -30.5) | 14332 flank vertices, max profile deviation 0.00015 mm
+Hole at (21.5, -30.5) | 15049 flank vertices, max profile deviation 0.00015 mm
+PASS | Nominal vertex checks only. No physical process or friction model.
+
+Cross brace
+12_Brace True 1 21091.05
+PASS | single brace insertion, vertical seating, both lateral stops, clear channel at centre 64 x 8.35 mm
+
+V6.1 Watch cap retained
 entry z=5.10 OK 0 []
 entry z=3.00 OK 0 []
 entry z=1.45 OK 0 []
@@ -99,21 +171,56 @@ Retained at 10 deg, 1.2mm pull, interfering volume by lug (mm^3) [4.4878, 4.4878
 clockwise stop contact expected COLLISION 6.5297 [(11.04, 18.19, 8.86), (-19.25, 9.08, 8.86), (-8.06, -19.7, 8.86)]
 PASS | 05 twist-on cap, V6.1. Simulation only.
 
+3MF read-back
+A25M8_V6.2_00_Fit_M.3mf 4 independent objects, loaded and compared to original STL. Bounds [109.2 116.4   0. ] [201.11 203.6   22.2 ]
+00_RT.3mf 4 independent objects, loaded and compared to original STL. Bounds [101.2 116.4   0. ] [234.11 203.6   22.2 ]
+00_Rail.3mf 1 independent objects, loaded and compared to original STL. Bounds [134.5 121.    0. ] [157.5 199.   12.4]
+00A_Phone_Test.3mf 2 independent objects, loaded and compared to original STL. Bounds [ 81.5 121.    0. ] [240.61 199.    12.4 ]
+00B_USB_Watch_Test.3mf 4 independent objects, loaded and compared to original STL. Bounds [81.5 82.   0. ] [240.61 231.    12.4 ]
+A25M8_V6.2_09_Upgrade_Phone.3mf 9 independent objects, loaded and compared to original STL. Bounds [ 7.89 91.45  0.  ] [317.7  306.51  45.8 ]
+A25M8_V6.2_11_Upgrade_All.3mf 11 independent objects, loaded and compared to original STL. Bounds [ 7.89 91.45  0.  ] [317.7  306.51  45.8 ]
+A25M8_V6.2_15_All.3mf 15 independent objects, loaded and compared to original STL. Bounds [7.89 7.5  0.  ] [317.86 306.51  45.8 ]
+A25M8_V6.2_13_Phone.3mf 13 independent objects, loaded and compared to original STL. Bounds [7.89 7.5  0.  ] [317.86 306.51  45.8 ]
+A25M8_V6.2_12_Earbuds.3mf 12 independent objects, loaded and compared to original STL. Bounds [7.89 7.5  0.  ] [317.86 306.51  22.2 ]
+A25M8_V6.2_08_Upgrade_Earbuds.3mf 8 independent objects, loaded and compared to original STL. Bounds [ 7.89 96.8   0.  ] [283.98 306.51  22.2 ]
 
-V6 vs V6.1 | Individual STL, byte comparison
-01_Deck.stl  identical
-02_Foot_L.stl  identical
-03_Foot_R.stl  identical
-04_Phone_Lift.stl  identical
-05_Ring_Watch.stl  updated
-06_Ring_USB.stl  identical
-07_Ring_Phone.stl  identical
-08_Screw_Foot_L_M.stl  identical
-09_Screw_Foot_R_M.stl  identical
-10_Screw_Lift_L_M.stl  identical
-11_Screw_Lift_R_M.stl  identical
-12_Earbud_L.stl  identical
-13_Earbud_R.stl  identical
+Options and brace plates
+A25M8_V6.2_Brace.3mf 1 independent objects, loaded and compared to original STL. Bounds [ 97.  146.5   0. ] [228.  173.5  12. ]
+A25M8_V6.2_10_Phone_Brace.3mf 10 independent objects, loaded and compared to original STL. Bounds [ 7.89 37.5   0.  ] [317.7  306.51  45.8 ]
+Foot_T.3mf 1 independent objects, loaded and compared to original STL. Bounds [92.02 77.49  0.  ] [227.98 242.51  22.  ]
+Knob_T.3mf 1 independent objects, loaded and compared to original STL. Bounds [146.89 146.8    0.  ] [173.11 173.2   22.2 ]
+Foot_R.3mf 1 independent objects, loaded and compared to original STL. Bounds [92.02 77.49  0.  ] [227.98 242.51  22.  ]
+Knob_R.3mf 1 independent objects, loaded and compared to original STL. Bounds [146.89 146.8    0.  ] [173.11 173.2   22.2 ]
+Knob_M.3mf 1 independent objects, loaded and compared to original STL. Bounds [146.89 146.8    0.  ] [173.11 173.2   22.2 ]
 
-PASS | Rebuilt the new watch STL from source, identical to the manufacturing mesh.
-PASS | Same V6.1 watch mesh in all six 3MF plates that contain the watch cap.
+Print spacing
+projected triangles checked 3 2 OK
+projected triangles checked 6 2 OK
+projected triangles checked 6 3 OK
+projected triangles checked 7 3 OK
+15 parts 105 pairs. XY margin >= 5 mm.
+
+STL checks
+STL parts, faces 15 390230
+unique edges 1170690 orientation errors 0 peak incidence 1
+01_Deck 165976 triangles
+02_Foot_L 3496 triangles
+03_Foot_R 3496 triangles
+04_Phone_Lift 6312 triangles
+05_Ring_Watch 8258 triangles
+06_Ring_USB 8388 triangles
+07_Ring_Phone 8920 triangles
+08_Screw_Foot_L_M 44748 triangles
+09_Screw_Foot_R_M 44748 triangles
+10_Screw_Lift_L_M 44748 triangles
+11_Screw_Lift_R_M 44748 triangles
+12_Earbud_L 1892 triangles
+13_Earbud_R 1892 triangles
+14_Key_L 1304 triangles
+15_Key_R 1304 triangles
+
+PASS | All 14 STL outputs from a clean run of components.py match the meshes used for export.
+PASS | Unchanged from V6.1 (byte-identical STL) 01_Deck
+PASS | Unchanged from V6.1 (byte-identical STL) 05_Ring_Watch
+PASS | Unchanged from V6.1 (byte-identical STL) 06_Ring_USB
+PASS | Unchanged from V6.1 (byte-identical STL) 07_Ring_Phone

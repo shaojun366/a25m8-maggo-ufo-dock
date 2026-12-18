@@ -38,9 +38,42 @@ def check(f,idx,points):
   allv.append(pv)
  assert len(used)==len(set(used))==len(idx)
  u=np.vstack(allv);print(f.name,len(used),'independent objects, loaded and compared to original STL. Bounds',u.min(0).round(2),u.max(0).round(2),flush=True)
+
+# A sub-plate shares all coordinates with the verified 15-part layout.
+def subset(tag,idx):
+ build('A25M8_V6.2_'+tag,idx,[coords[i] for i in idx])
+
+def aux(tag,entries):
+ idx=[];points=[]
+ for name,src,x,y in entries:
+  if name not in names:
+   names.append(name)
+   files.append(src)
+  i=names.index(name)
+  assert files[i]==src
+  idx.append(i)
+  points.append((x,y))
+  v=mesh(src)[0][:,:2]+[x,y]
+  assert v.min()>6 and v[:,0].max()<319 and v[:,1].max()<314
+  for j,pt in zip(idx[:-1],points[:-1]):
+   u=mesh(files[j])[0][:,:2]+pt
+   assert np.any((v.min(0)-u.max(0))>5) or np.any((u.min(0)-v.max(0))>5)
+ build(tag,idx,points)
+
 if __name__=='__main__':
- build('A25M8_V6.1_05_Watch',[4],[(162.5,160)])
- build('A25M8_V6.1_13_All',list(range(13)),coords)
- build('A25M8_V6.1_11_Phone',list(range(11)),coords[:11])
- build('A25M8_V6.1_12_Earbuds',[0,1,2]+list(range(4,13)),coords[:3]+coords[4:])
- build('A25M8_V6.1_08_Spares',[1,2]+list(range(7,13)),[(97,200),(248,200)]+[(43+26*i,82) for i in range(4)]+[(199,82),(264,82)])
+ # A first 4-piece plate uses the actual dock panel for all three interfaces.
+ first=[('Gauge_M','09_TestHook_M',120,160),('Rack','10_TestSlot',152,160),
+        ('Key','11_Pawl',188,140),('Knob_M','05_Rear_M',188,176)]
+ aux('A25M8_V6.2_00_Fit_M',first)
+ aux('00_RT',[('Gauge_R','09_TestHook_R',112,160),('Gauge_T','09_TestHook_T',145,160),
+              ('Knob_R','05_Rear_R',184,160),('Knob_T','05_Rear_T',221,160)])
+ aux('00_Rail',[('Deck_sample','06_TestRail',146,160)])
+ aux('00A_Phone_Test',[('Test_Phone','07_Phone',120,160),('Phone','04_Phone',205,160)])
+ aux('00B_USB_Watch_Test',[('Test_Watch','07_Watch',120,203),('Watch','04_Watch',205,203),
+                           ('Test_USB','07_USB',120,121),('USB','04_USB',205,121)])
+ subset('09_Upgrade_Phone',[1,2,3,7,8,9,10,13,14])
+ subset('11_Upgrade_All',[1,2,3]+list(range(7,15)))
+ subset('15_All',list(range(15)))
+ subset('13_Phone',list(range(11))+[13,14])
+ subset('12_Earbuds',[0,1,2]+list(range(4,13)))
+ subset('08_Upgrade_Earbuds',[1,2]+list(range(7,13)))

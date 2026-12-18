@@ -21,7 +21,7 @@ def mat(n,col,r=.43,m=0):
  pr.inputs['Base Color'].default_value=(*[pow(int(col[k:k+2],16)/255,2.2) for k in [0,2,4]],1)
  pr.inputs['Roughness'].default_value=r;pr.inputs['Metallic'].default_value=m
  return a
-ink=mat('Petrol','244456'); coral=mat('Poppy','ED502B'); gold=mat('Saffron','FFB420')
+teal=mat('Jade','38C7AE'); ink=mat('Petrol','244456'); coral=mat('Poppy','ED502B'); gold=mat('Saffron','FFB420')
 ivory=mat('Ivory','F6F2EE'); pearl=mat('Pearl','D7DDD9');dust=mat('Mist','D7DFDE');smoke=mat('Smoke','536573')
 def light(l,size,power,tint=(1,1,1)):
  b.ops.object.light_add(type='AREA',location=l)
@@ -38,9 +38,10 @@ m=transform(0,75,99)@Matrix.Rotation(radians(64),4,'X')
 objects={}
 for f in sorted(d.glob('*.stl')):
  n=f.stem
+ if n=='TestRail':continue
  b.ops.wm.stl_import(filepath=str(f))
  obj=b.context.object;objects[n]=obj
- a=next((v for k,v in [('TestHook',ink),('TestRail',coral),('Leg',ink),('Slide',gold),('Deck',coral),('Yoke',ink),('Cap',gold),('Screw',gold),('Top',ivory),('Button',pearl),('Disk',pearl),('Band',ivory),('Bud',gold),('Plug',pearl)] if k in n),ivory)
+ a=next((v for k,v in [('Key',teal),('TestHook',ink),('TestRail',coral),('Leg',ink),('Slide',gold),('Deck',coral),('Yoke',ink),('Cap',gold),('Screw',gold),('Top',ivory),('Button',pearl),('Disk',pearl),('Band',ivory),('Bud',gold),('Plug',pearl)] if k in n),ivory)
  obj.data.materials.append(a)
 def cable():
  z=b.data.curves.new('cord','CURVE');z.dimensions='3D';z.bevel_depth=1.83;z.bevel_resolution=5;z.resolution_u=18
@@ -59,25 +60,33 @@ def show(n,view,target,span,size,kind='all',quality=12):
   if kind=='exploded':
    if k.startswith('Cap'):obj.matrix_world=m@transform(0,0,47)
    if k=='Plug':obj.hide_render=True
-   if k.startswith(('Slide','Screw','Leg')):obj.hide_render=True
+   if k.startswith(('Slide','Screw','Leg','Key')):obj.hide_render=True
   if kind=='buds':
    if k.startswith('Bud'):obj.hide_render=False
-   if k=='Slide':obj.hide_render=True
+   if k.startswith(('Slide','Key')):obj.hide_render=True
+   if k in ('ScrewLA','ScrewRA'):obj.matrix_world=m@transform(0,0,2.4)
   if kind=='test':
-   obj.hide_render=not (k.startswith('Test') or k=='ScrewRF')
-   if k=='TestHook':obj.matrix_world=m@transform(0,0,-12)
-   if k=='ScrewRF':obj.matrix_world=m@transform(-50,0,-39)
-  if kind=='back' and k.startswith('Screw'):
-   obj.matrix_world=m@transform(0,0,-21)
- cc.hide_render=kind in ('test','exploded')
- floor.hide_render=kind=='test'
+   obj.hide_render=k not in ['TestHook','Deck','ScrewRF']
+   if k=='TestHook':obj.matrix_world=m@transform(0,0,-13)
+   if k=='ScrewRF':obj.matrix_world=m@transform(0,0,-36)
+  if kind=='back':
+   if k.startswith('Screw'):obj.matrix_world=m@transform(0,0,-27)
+   if k.startswith('Key'):obj.matrix_world=m@transform(0,0,-12)
+  if kind=='rack':
+   obj.hide_render=not k.startswith(('Key','Slide','ScrewLA','ScrewRA'))
+   if k.startswith('Screw'):obj.matrix_world=m@transform(0,0,-35)
+   if k.startswith('Key'):obj.matrix_world=m@transform(0,0,-13)
+ cc.hide_render=kind in ('test','exploded','rack','back')
+ floor.hide_render=kind in ('test','rack')
  cam.location=Vector(view)+Vector(target)
  cam.rotation_euler=(-Vector(view)).to_track_quat('-Z','Y').to_euler()
  cam.data.ortho_scale=span
  s.render.resolution_x,s.render.resolution_y=size;s.cycles.samples=quality
  s.render.filepath=str(d/(n+'.png'));b.ops.render.render(write_still=True)
-show('hero',(215,-650,225),(1,65,81),315,(1540,1030),quality=15)
-show('back',(-270,590,255),(2,75,73),340,(1070,739),'back',10)
-show('section',(270,-610,670),(0,44,110),318,(1410,796),'exploded',14)
-show('buds',(-205,-520,215),(0,63,78),330,(950,624),'buds',12)
-show('test',(240,260,92),(0,97,100),124,(800,714),'test',11)
+if __name__ == '__main__':
+ show('rack',(-330,530,155),(0,64,57),140,(1110,770),'rack',12)
+ show('back',(-237,585,108),(1,79,76),327,(1410,948),'back',12)
+ show('hero',(214,-650,230),(1,65,81),316,(1440,964),quality=12)
+ show('test',(230,390,-80),(48,89,91),161,(866,738),'test',10)
+ show('buds',(-205,-520,215),(0,63,78),330,(950,624),'buds',10)
+ show('section',(270,-610,670),(0,44,110),318,(1410,796),'exploded',14)

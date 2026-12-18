@@ -22,7 +22,7 @@ def knob(length=13.2,R=9.3,h=2.8,flutes=20,delta=0):
  a=cq.Workplane('XY',origin=(0,0,-h)).circle(R).extrude(h)
  a=a.edges('%Circle').chamfer(.46)
  n=flutes
- cuts=cq.Workplane('XY',origin=(0,0,-h-.2)).pushPoints([((R+.56)*cos(2*pi*i/n),(R+.56)*sin(2*pi*i/n)) for i in range(n)]).circle(1.15).extrude(h+.4,combine=False)
+ cuts=cq.Workplane('XY',origin=(0,0,-h-.2)).pushPoints([((R+.62)*cos(2*pi*i/n),(R+.62)*sin(2*pi*i/n)) for i in range(n)]).circle(1.72).extrude(h+.4,combine=False)
  a=a.cut(cuts)
  b=screwform(length+.05,delta).translate((0,0,-.05))
  # flat base on bed, conical thread lead at the free end
